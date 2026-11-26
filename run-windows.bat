@@ -11,6 +11,7 @@
 :: ======================================================================
 
 setlocal enabledelayedexpansion
+title Portmaster - uruchomienie (Windows)
 
 set "ROOT=%~dp0"
 if not defined ROOT set "ROOT=%CD%"
@@ -74,4 +75,8 @@ echo [OK] Portmaster zostal uruchomiony.
 echo.
 
 :end
+echo.
+echo ----------------------------------------------------------------
+echo  Nacisnij dowolny klawisz, zeby zamknac to okno konsoli...
+echo ----------------------------------------------------------------
 pause

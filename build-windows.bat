@@ -17,6 +17,7 @@
 :: ======================================================================
 
 setlocal enabledelayedexpansion
+title Portmaster - budowa (Windows)
 
 :: Katalog główny repozytorium (miejsce, w którym leży ten skrypt)
 set "ROOT=%~dp0"
@@ -133,4 +134,7 @@ if "%HAS_GO%"=="0" (
 
 :end
 echo.
+echo ----------------------------------------------------------------
+echo  Nacisnij dowolny klawisz, zeby zamknac to okno konsoli...
+echo ----------------------------------------------------------------
 pause

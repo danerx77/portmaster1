@@ -8,6 +8,7 @@
 :: ======================================================================
 
 setlocal enabledelayedexpansion
+title Portmaster - tryb deweloperski (Windows)
 
 set "ROOT=%~dp0"
 if not defined ROOT set "ROOT=%CD%"
@@ -40,4 +41,8 @@ echo         Aplikacja powinna otworzyc sie w przegladarce/WebView2.
 npm run tauri-dev
 
 :end
+echo.
+echo ----------------------------------------------------------------
+echo  Nacisnij dowolny klawisz, zeby zamknac to okno konsoli...
+echo ----------------------------------------------------------------
 pause
