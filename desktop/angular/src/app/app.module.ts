@@ -39,6 +39,7 @@ import { SupportPageComponent } from './pages/support';
 import { SupportFormComponent } from './pages/support/form';
 import { NotificationsService } from './services';
 import { ActionIndicatorModule } from './shared/action-indicator';
+import { TranslationService, TranslatePipe } from './shared/i18n';
 import { SfngAppIconModule } from './shared/app-icon';
 import { ConfigModule } from './shared/config';
 import { CountIndicatorModule } from './shared/count-indicator';
@@ -163,7 +164,8 @@ const localeConfig = {
     MergeProfileDialogComponent,
     AppInsightsComponent,
     SupportProgressDialogComponent,
-    AppFingerprintPipe
+    AppFingerprintPipe,
+    TranslatePipe
   ],
   imports: [
     BrowserModule,
@@ -210,6 +212,12 @@ const localeConfig = {
   ],
   bootstrap: [AppComponent],
   providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (translation: TranslationService) => () => translation.initialize(),
+      deps: [TranslationService],
+      multi: true
+    },
     {
       provide: APP_INITIALIZER, useFactory: loadAndSetLocaleInitializer, deps: [ConfigService], multi: true
     },

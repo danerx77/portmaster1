@@ -16,9 +16,17 @@
 
 <div class="header-title">
   <h1>
-    Global Settings
+    {{ 'settings.title' | translate }}
     <sfng-tipup key="globalSettings"></sfng-tipup>
   </h1>
+</div>
+
+<div class="setting-row language-section">
+  <label>{{ 'settings.locale' | translate }}</label>
+  <select [(ngModel)]="lang" (change)="onLangChange()">
+    <option *ngFor="let l of langs" [value]="l.code">{{ l.name }}</option>
+  </select>
+  <small>{{ 'settings.localeDescription' | translate }}</small>
 </div>
 
 <app-settings-view [searchTerm]="searchTerm" [highlightKey]="highlightSettingKey" [availableSettings]="settings"

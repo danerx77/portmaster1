@@ -6,6 +6,7 @@ import { StatusService, VersionStatus } from 'src/app/services';
 import { ActionIndicatorService } from 'src/app/shared/action-indicator';
 import { fadeInAnimation } from 'src/app/shared/animations';
 import { SaveSettingEvent } from 'src/app/shared/config/generic-setting/generic-setting';
+import { TranslationService } from 'src/app/shared/i18n';
 
 @Component({
   templateUrl: './settings.html',
@@ -31,6 +32,12 @@ export class SettingsComponent implements OnInit, OnDestroy {
    */
   highlightSettingKey: string | null = null;
 
+  /** @private Currently selected language code (e.g. 'en' or 'pl'). */
+  lang: string = '';
+
+  /** @private Languages offered in the settings selector. */
+  langs: { code: string; name: string }[] = [];
+
   /** Subscription to watch all available settings. */
   private subscription = Subscription.EMPTY;
 
@@ -39,10 +46,17 @@ export class SettingsComponent implements OnInit, OnDestroy {
     public statusService: StatusService,
     private actionIndicator: ActionIndicatorService,
     private route: ActivatedRoute,
+    public translation: TranslationService,
   ) { }
 
   ngOnInit(): void {
     this.subscription = new Subscription();
+
+    this.lang = this.translation.getLang();
+    this.langs = this.translation.getSupportedLangs().map((code) => ({
+      code,
+      name: code === 'pl' ? 'Polski' : 'English'
+    }));
 
     this.loadSettings();
 
@@ -84,6 +98,17 @@ export class SettingsComponent implements OnInit, OnDestroy {
    *
    * @param event The save-settings event
    */
+  /**
+   * Called when the user picks a different language in the settings.
+   * Switches the translation immediately and persists the choice.
+   */
+  onLangChange(): void {
+    this.translation.setLang(this.lang).catch((err) => {
+      console.error('Failed to change language', err);
+      this.actionIndicator.error('Failed to change language', err);
+    });
+  }
+
   saveSetting(event: SaveSettingEvent) {
     let idx = this.settings.findIndex(setting => setting.Key === event.key);
     if (idx < 0) {
