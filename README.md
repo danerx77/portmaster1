@@ -5,6 +5,21 @@ Restore privacy and take back control over all your computer's network activity.
 
 With great defaults your privacy improves without any effort. And if you want to configure and control everything down to the last detail - Portmaster has you covered too. Developed in the EU 🇪🇺, Austria.
 
+---
+
+## 🇵🇱 Język / Language (EN / PL)
+
+Portmaster obsługuje tłumaczenia interfejsu z zewnętrznych plików JSON w folderze `locales/` obok programu. Pliki są odczytywane z dysku nawet po zbudowaniu aplikacji — nie trzeba jej przebudowywać, aby zmienić język.
+
+**Wspierane języki / Supported languages:**
+- `en` — English (`locales/en.json`)
+- `pl` — Polski (`locales/pl.json`)
+
+**Jak zmienić język:** Ustawienia → Język → English / Polski. Zmiana natychmiastowa, bez restartu.
+**Jak dodać nowy język:** skopiuj `locales/en.json` jako `locales/<kod>.json`, przetłumacz wartości, umieść obok `portmaster.exe` i wybierz w ustawieniach.
+
+Pełna dokumentacja i18n znajduje się w sekcji **Language support / i18n (EN / PL)** niżej oraz w pliku `agnets.md`.
+
 __[Download for Free](https://safing.io/download/)__
 
 __[About Us](https://safing.io/about/)__
@@ -105,3 +120,52 @@ All details and guides in the dedicated [wiki](https://wiki.safing.io/)
 2. [Install Docker Engine](https://docs.docker.com/engine/install/)
 3. Run `earthly +release`
 4. Find artifacts in `./dist`
+
+## 🌐 Language support / i18n (EN / PL)
+
+Portmaster supports interface translations through external JSON files located in the
+`locales/` folder next to the program. Translations are read from disk even after the
+program is built, so you can add or update a language without rebuilding the application.
+
+### Supported languages
+
+| Code | Language | File |
+|------|----------|------|
+| `en` | English | `locales/en.json` |
+| `pl` | Polski (Polish) | `locales/pl.json` |
+
+### How to change the language
+
+1. Open Portmaster **Settings** (Ustawienia).
+2. Choose **Language** (Język) — **English** or **Polski**.
+3. The interface switches immediately, no restart required.
+4. Your choice is saved and remembered for the next launch.
+
+### How to add a new language
+
+1. Copy `locales/en.json` to `locales/<code>.json` (e.g. `de.json`).
+2. Translate the values, keeping the keys unchanged.
+3. Place the file next to `portmaster.exe` (Windows) or in the app's `locales/` folder.
+4. Select it in the Settings language dropdown.
+
+### For developers
+
+Translation source files live in:
+
+- `locales/` — external JSON files read at runtime from the folder next to the built program
+- `desktop/angular/src/assets/i18n/` — bundled fallback copies shipped inside the app package
+- `desktop/angular/src/app/shared/i18n/translation.service.ts` — Angular service that loads
+  translations (external file → bundled file → built-in English fallback)
+- `desktop/tauri/src-tauri/src/commands/locale.rs` — Tauri command `read_locale_file` that
+  reads `<program folder>/locales/<lang>.json` from disk
+
+## Windows build helpers
+
+The repository includes batch scripts for Windows (run from the repository root):
+
+- `build-windows.bat` — build Portmaster for Windows (Earthly/Docker or plain Go fallback)
+- `run-windows.bat` — run the built Portmaster application
+- `dev-windows.bat` — start the development mode (Angular `ng serve` + Tauri dev)
+
+The build script copies the `locales/` folder next to `portmaster.exe`, so translations are
+available immediately after building.
